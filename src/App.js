@@ -1,23 +1,30 @@
-import logo from './logo.svg';
 import './App.css';
+import Button from 'react-bootstrap/Button';
+import Card from 'react-bootstrap/Card';
+import Name from './Name';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Card className="card">
+        <div className="image-container">
+          <Card.Img src="phone.jpg" />
+        </div>
+
+        <Card.Body>
+          <Card.Title>
+            iPhone 17 Pro <Name />
+          </Card.Title>
+
+          <Card.Text>
+            Premium design, powerful performance, and the best camera experience.
+          </Card.Text>
+
+          <Button variant="dark" className="btn">
+            Buy Now
+          </Button>
+        </Card.Body>
+      </Card>
     </div>
   );
 }

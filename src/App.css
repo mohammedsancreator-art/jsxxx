@@ -1,38 +1,290 @@
+/* ===== RESET & BASE STYLES ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary-color: #4361ee;
+  --primary-hover: #3a56d4;
+  --secondary-color: #7209b7;
+  --text-primary: #2d3748;
+  --text-secondary: #718096;
+  --text-light: #a0aec0;
+  --bg-body: #f7fafc;
+  --bg-card: #ffffff;
+  --border-radius: 16px;
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, var(--bg-body) 0%, #edf2f7 100%);
+  min-height: 100vh;
+}
+
+/* ===== APP CONTAINER ===== */
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ===== CARD OVERRIDES ===== */
+.card {
+  width: 100%;
+  max-width: 380px;
+  border-radius: var(--border-radius) !important;
+  overflow: hidden;
+  background: var(--bg-card) !important;
+  box-shadow: var(--shadow-lg) !important;
+  transition: var(--transition) !important;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  border: none !important;
+}
+
+.card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  z-index: 1;
+}
+
+/* ===== CARD.IMG OVERRIDE ===== */
+.image-container {
+  width: 100%;
+  height: 260px;
+  background: linear-gradient(135deg, #f6f9fc 0%, #f1f5f9 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 30px;
 }
 
-.App-link {
-  color: #61dafb;
+.image-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 85%, rgba(255, 255, 255, 0.9) 100%);
 }
 
-@keyframes App-logo-spin {
+.card-img {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  transition: var(--transition) !important;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1)) !important;
+  border-radius: 8px;
+}
+
+.card:hover .card-img {
+  transform: scale(1.05) !important;
+}
+
+/* ===== CARD BODY OVERRIDES ===== */
+.card-body {
+  padding: 28px 24px !important;
+  position: relative;
+}
+
+.card-title {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 12px !important;
+  letter-spacing: -0.025em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-title .name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  background: rgba(67, 97, 238, 0.1);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.card-text {
+  font-size: 0.9375rem !important;
+  color: var(--text-secondary) !important;
+  line-height: 1.6 !important;
+  margin-bottom: 24px !important;
+}
+
+/* ===== BUTTON OVERRIDES ===== */
+.btn {
+  width: 100% !important;
+  padding: 14px 24px !important;
+  border-radius: 12px !important;
+  border: none !important;
+  background: linear-gradient(135deg, #2d3748, #4a5568) !important;
+  color: white !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: 0.025em;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+.btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(45, 55, 72, 0.3) !important;
+  background: linear-gradient(135deg, #4a5568, #2d3748) !important;
+  color: white !important;
+  border: none !important;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:active {
+  transform: translateY(0) !important;
+}
+
+.btn span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 480px) {
+  .App {
+    padding: 16px;
+  }
+  
+  .card {
+    max-width: 100%;
+  }
+  
+  .image-container {
+    height: 220px;
+    padding: 20px;
+  }
+  
+  .card-body {
+    padding: 24px 20px !important;
+  }
+  
+  .card-title {
+    font-size: 1.375rem !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .card-title .name {
+    align-self: flex-start;
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    max-width: 420px;
+  }
+  
+  .image-container {
+    height: 280px;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(20px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+.card {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-primary: #f7fafc;
+    --text-secondary: #cbd5e0;
+    --bg-body: #1a202c;
+    --bg-card: #2d3748;
+  }
+  
+  .image-container {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%) !important;
+  }
+  
+  .image-container::after {
+    background: linear-gradient(to bottom, transparent 85%, rgba(45, 55, 72, 0.9) 100%);
+  }
+  
+  .btn {
+    background: linear-gradient(135deg, #4a5568, #718096) !important;
+  }
+  
+  .btn:hover {
+    background: linear-gradient(135deg, #718096, #4a5568) !important;
+  }
+}
+
+/* ===== UTILITY CLASSES (for Name component) ===== */
+.name-tag {
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  background: rgba(67, 97, 238, 0.1);
+  padding: 4px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
 }
